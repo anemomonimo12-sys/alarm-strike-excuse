@@ -8,10 +8,19 @@ ENTRY = (
 )
 
 
+OUTPUT_DIR = "/output"
+ENTRY_FILENAME = "entry.txt"
+
+
+def write_entry(text: str) -> None:
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    path = os.path.join(OUTPUT_DIR, ENTRY_FILENAME)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text + "\n")
+
+
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY + "\n")
+    write_entry(ENTRY)
 
 
 if __name__ == "__main__":
